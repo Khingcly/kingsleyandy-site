@@ -10,7 +10,7 @@ export default function Modeling() {
 
   return (
     <section
-      id="experience"
+      id="skills"
       style={{
         position: 'relative',
         background: 'linear-gradient(#0B1220, #1E293B)',

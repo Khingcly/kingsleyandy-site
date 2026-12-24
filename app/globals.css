@@ -167,3 +167,49 @@ body {
     grid-column: 1 / -1;
   }
 }
+
+.experience-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  column-gap: 24px;
+}
+
+@media (max-width: 640px) {
+  .experience-row {
+    grid-template-columns: 1fr;
+    row-gap: 8px;
+  }
+}
+
+.mini-nav {
+  gap: 4px;
+  padding: 6px;
+}
+.mini-nav > a {
+  padding: 7px 12px;
+}
+.mini-nav > a.mini-cta {
+  padding: 7px 14px;
+}
+
+/* Keep every menu link on one line on phones. */
+@media (max-width: 480px) {
+  .mini-nav {
+    gap: 2px;
+    padding: 5px;
+  }
+  .mini-nav > a {
+    padding: 7px 8px;
+  }
+  .mini-nav > a.mini-cta {
+    padding: 7px 11px;
+  }
+  .mini-nav-surname {
+    display: none;
+  }
+}
+@media (max-width: 359px) {
+  .mini-nav-brand {
+    display: none;
+  }
+}

@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { contact, site } from '@/lib/content';
+import { nav } from '@/lib/content';
+
+const [firstName, surname] = nav.brand.split(' ');
 
 export default function MiniNav() {
   const [visible, setVisible] = useState(false);
@@ -17,20 +19,21 @@ export default function MiniNav() {
 
   return (
     <div
+      className="mini-nav"
       style={{
         position: 'fixed',
+        width: 'max-content',
+        whiteSpace: 'nowrap',
         top: 18,
         left: '50%',
         transform: `translateX(-50%) translateY(${visible ? '0px' : '-12px'})`,
         zIndex: 60,
         display: 'flex',
         alignItems: 'center',
-        gap: 4,
         background: 'rgba(15,23,42,0.85)',
         backdropFilter: 'blur(10px)',
         border: '1px solid rgba(148,163,184,0.25)',
         borderRadius: 999,
-        padding: 6,
         opacity: visible ? 1 : 0,
         transition: 'opacity 0.4s ease, transform 0.4s ease',
         pointerEvents: visible ? 'auto' : 'none',
@@ -38,58 +41,47 @@ export default function MiniNav() {
     >
       <a
         href="#top"
-        className="nav-link"
+        aria-label={nav.brand}
+        className="nav-link mini-nav-brand"
         style={{
           fontFamily: 'var(--font-ibm-plex-mono), monospace',
           fontSize: 11.5,
           color: '#94A3B8',
-          padding: '7px 12px',
           borderRadius: 999,
         }}
       >
-        {site.name}
+        {firstName}
+        <span className="mini-nav-surname">&nbsp;{surname}</span>
       </a>
+      {nav.items.map((item) => (
+        <a
+          key={item.href}
+          href={item.href}
+          className="nav-link"
+          style={{
+            fontFamily: 'var(--font-ibm-plex-mono), monospace',
+            fontSize: 11.5,
+            color: '#CBD5E1',
+            borderRadius: 999,
+          }}
+        >
+          {item.label}
+        </a>
+      ))}
       <a
-        href="#work"
-        className="nav-link"
-        style={{
-          fontFamily: 'var(--font-ibm-plex-mono), monospace',
-          fontSize: 11.5,
-          color: '#CBD5E1',
-          padding: '7px 12px',
-          borderRadius: 999,
-        }}
-      >
-        The Work
-      </a>
-      <a
-        href="#contact"
-        className="nav-link"
-        style={{
-          fontFamily: 'var(--font-ibm-plex-mono), monospace',
-          fontSize: 11.5,
-          color: '#CBD5E1',
-          padding: '7px 12px',
-          borderRadius: 999,
-        }}
-      >
-        Contact
-      </a>
-      <a
-        href={contact.cvHref}
+        href={nav.cta.href}
         className="mini-cta"
         style={{
           fontFamily: 'var(--font-ibm-plex-mono), monospace',
           fontSize: 11.5,
           color: '#fff',
           background: '#2563EB',
-          padding: '7px 14px',
           borderRadius: 999,
           fontWeight: 600,
           transition: 'background-color 0.2s ease',
         }}
       >
-        CV
+        {nav.cta.label}
       </a>
     </div>
   );
