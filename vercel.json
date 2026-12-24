@@ -5,6 +5,11 @@
       "source": "/work/energy-monitoring-platform-migration",
       "destination": "/#work",
       "permanent": true
+    },
+    {
+      "source": "/work/marketing-sales-funnel-engine",
+      "destination": "/work/company-wide-source-of-truth",
+      "permanent": true
     }
   ]
 }

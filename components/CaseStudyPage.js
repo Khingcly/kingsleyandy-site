@@ -49,7 +49,7 @@ function RevealSection({ label, text, badges }) {
                 borderRadius: 999,
               }}
             >
-              {kpi.display ?? `${kpi.decimals ? kpi.target.toFixed(kpi.decimals) : kpi.target}${kpi.suffix ?? ''}`} · {kpi.label}
+              {kpi.display ?? `${kpi.decimals ? kpi.target.toFixed(kpi.decimals) : kpi.target.toLocaleString('en-US')}${kpi.suffix ?? ''}`} · {kpi.label}
             </span>
           ))}
         </div>
