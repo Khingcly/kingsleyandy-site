@@ -1,11 +1,10 @@
 import { ImageResponse } from 'next/og';
 import { hero, site } from '@/lib/content';
 
+// Homepage social preview, exported as /og/home.png so it is served as a PNG.
 export const dynamic = 'force-static';
-export const size = { width: 1200, height: 630 };
-export const contentType = 'image/png';
 
-export default function Image() {
+export function GET() {
   return new ImageResponse(
     (
       <div
@@ -50,6 +49,6 @@ export default function Image() {
         </div>
       </div>
     ),
-    { ...size }
+    { width: 1200, height: 630 }
   );
 }

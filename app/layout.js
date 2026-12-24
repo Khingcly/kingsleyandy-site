@@ -24,6 +24,14 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: 'swap',
 });
 
+const previewImage = {
+  url: `${site.url}/og/home.png`,
+  width: 1200,
+  height: 630,
+  type: 'image/png',
+  alt: `${site.name} | ${site.title}`,
+};
+
 export const metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -39,7 +47,7 @@ export const metadata = {
     description: site.description,
     url: site.url,
     siteName: site.name,
-    images: ['/opengraph-image'],
+    images: [previewImage],
     locale: 'en_US',
     type: 'website',
   },
@@ -47,6 +55,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: hero.headline,
     description: site.description,
+    images: [previewImage],
   },
 };
 
