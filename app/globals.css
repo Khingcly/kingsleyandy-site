@@ -130,3 +130,40 @@ body {
     row-gap: 6px;
   }
 }
+
+.case-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.case-meta > div {
+  padding: 18px 20px;
+}
+.case-meta > div:first-child {
+  padding-left: 0;
+}
+.case-meta > div:last-child {
+  padding-right: 0;
+}
+.case-meta > div + div {
+  border-left: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+@media (max-width: 640px) {
+  .case-meta {
+    grid-template-columns: 1fr;
+  }
+  .case-meta > div {
+    padding: 16px 0;
+  }
+  .case-meta > div + div {
+    border-left: 0;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+  }
+}
+
+/* Two stats per row on phones: let a leftover third stat fill its row. */
+@media (max-width: 500px) {
+  .case-stats > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
