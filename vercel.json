@@ -10,6 +10,11 @@
       "source": "/work/marketing-sales-funnel-engine",
       "destination": "/work/company-wide-source-of-truth",
       "permanent": true
+    },
+    {
+      "source": "/opengraph-image",
+      "destination": "/og/home.png",
+      "permanent": true
     }
   ]
 }
