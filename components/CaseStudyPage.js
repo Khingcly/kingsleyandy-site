@@ -136,9 +136,8 @@ export default function CaseStudyPage({ cs }) {
           </div>
 
           <div
+            className="case-meta"
             style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))',
               marginTop: 'clamp(36px,6vw,52px)',
               borderTop: '1px solid rgba(148,163,184,0.2)',
               borderBottom: '1px solid rgba(148,163,184,0.2)',
@@ -146,15 +145,15 @@ export default function CaseStudyPage({ cs }) {
               transition: 'opacity 0.9s ease 0.1s',
             }}
           >
-            <div style={{ padding: '18px 20px 18px 0', borderRight: '1px solid rgba(148,163,184,0.2)' }}>
+            <div>
               <div style={metaLabelStyle}>Client</div>
               <div style={{ fontSize: 14, color: '#E2E8F0' }}>{cs.client}</div>
             </div>
-            <div style={{ padding: '18px 20px', borderRight: '1px solid rgba(148,163,184,0.2)' }}>
+            <div>
               <div style={metaLabelStyle}>Role</div>
               <div style={{ fontSize: 14, color: '#E2E8F0' }}>{cs.role}</div>
             </div>
-            <div style={{ padding: '18px 0 18px 20px' }}>
+            <div>
               <div style={metaLabelStyle}>Stack</div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                 {cs.stack.map((tech) => (
@@ -176,6 +175,7 @@ export default function CaseStudyPage({ cs }) {
           </div>
 
           <div
+            className="case-stats"
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))',
