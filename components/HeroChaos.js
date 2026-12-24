@@ -114,6 +114,21 @@ export default function HeroChaos() {
       >
         <div
           style={{
+            fontFamily: 'var(--font-public-sans), sans-serif',
+            fontSize: 15,
+            fontWeight: 500,
+            lineHeight: 1.5,
+            color: '#CBD5E1',
+            opacity: mounted ? 1 : 0,
+            transform: mounted ? 'translateY(0px)' : 'translateY(10px)',
+            transition: 'opacity 1.4s ease, transform 1.4s ease',
+          }}
+        >
+          {hero.intro}
+        </div>
+
+        <div
+          style={{
             fontFamily: 'var(--font-ibm-plex-mono), monospace',
             fontSize: 11,
             letterSpacing: '0.18em',

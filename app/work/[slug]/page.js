@@ -22,7 +22,7 @@ export async function generateMetadata({ params }) {
       canonical: `${site.url}/work/${cs.slug}`,
     },
     openGraph: {
-      title: `${cs.title} — ${site.name}`,
+      title: `${cs.title} | ${site.name}`,
       description: cs.oneLiner,
       url: `${site.url}/work/${cs.slug}`,
       type: 'article',
