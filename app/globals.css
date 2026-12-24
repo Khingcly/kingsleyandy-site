@@ -79,6 +79,14 @@ body {
   .pulse-dot {
     animation: none !important;
   }
+
+  /* Section fades and slides are inline transitions, so show their end state at once. */
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
 }
 
 .case-card {

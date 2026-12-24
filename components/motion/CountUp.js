@@ -26,6 +26,8 @@ export default function CountUp({ value, prefix = '', suffix = '', decimals = 0,
     let frame;
 
     const tick = (now) => {
+      // The page can change mid-count, which removes the element before cleanup runs.
+      if (!textRef.current) return;
       const progress = Math.min((now - start) / duration, 1);
       const current = value * ease(progress);
       textRef.current.textContent = `${prefix}${format(current, decimals)}${suffix}`;
