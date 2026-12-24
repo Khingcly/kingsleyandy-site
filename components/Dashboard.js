@@ -162,8 +162,9 @@ export default function Dashboard() {
       id="work"
       style={{
         position: 'relative',
-        background: 'linear-gradient(#1E293B 0%, #F8FAFC 14%, #F8FAFC 100%)',
-        padding: 'clamp(60px,10vw,90px) clamp(20px,6vw,80px) clamp(80px,10vw,120px)',
+        // The fade ends where the padding does, so the heading always sits on the light part.
+        background: 'linear-gradient(#1E293B 0, #F8FAFC clamp(90px,12vw,140px))',
+        padding: 'clamp(90px,12vw,140px) clamp(20px,6vw,80px) clamp(80px,10vw,120px)',
       }}
     >
       <div

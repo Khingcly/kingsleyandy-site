@@ -197,6 +197,7 @@ export default function Resolution() {
           </a>
           <a
             href={contact.cvHref}
+            download
             className="ghost-btn"
             style={{
               background: 'transparent',
