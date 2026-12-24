@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useInView } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
-import { site, contact } from '@/lib/content';
+import { site, contact, caseStudies } from '@/lib/content';
 import CountUp from '@/components/motion/CountUp';
 
 function RevealSection({ label, text, badges }) {
@@ -49,7 +49,7 @@ function RevealSection({ label, text, badges }) {
                 borderRadius: 999,
               }}
             >
-              {kpi.display ?? `${kpi.target}${kpi.suffix ?? ''}`} · {kpi.label}
+              {kpi.display ?? `${kpi.decimals ? kpi.target.toFixed(kpi.decimals) : kpi.target}${kpi.suffix ?? ''}`} · {kpi.label}
             </span>
           ))}
         </div>
@@ -116,7 +116,7 @@ export default function CaseStudyPage({ cs }) {
                 marginBottom: 16,
               }}
             >
-              Case Study · {cs.num} of 5
+              Case Study · {cs.num} of {caseStudies.length}
             </div>
             <h1
               style={{
