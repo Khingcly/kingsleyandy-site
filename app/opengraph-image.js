@@ -46,7 +46,7 @@ export default function Image() {
           {hero.headline}
         </div>
         <div style={{ display: 'flex', fontSize: 24, color: '#64748B', marginTop: 36 }}>
-          {site.name} — {site.title}
+          {site.name} | {site.title}
         </div>
       </div>
     ),

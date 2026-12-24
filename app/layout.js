@@ -27,8 +27,8 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.title}`,
-    template: `%s — ${site.name}`,
+    default: `${site.name} | ${site.title}`,
+    template: `%s | ${site.name}`,
   },
   description: site.description,
   alternates: {
